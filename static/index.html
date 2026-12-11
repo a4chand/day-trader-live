@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Day Trader Live — Paper Only</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="banner">PAPER TRADING ONLY — no real orders • Long side only • Not financial advice</div>
+<div class="wrap">
+<h1>Day Trader Live</h1>
+<p class="sub">Opening-range breakouts, entry timing, exit plan, Time Machine odds — from the day-trader-skill pack. Live data is fetched server-side from Yahoo Finance. <span id="demoTag">LIVE MODE</span></p>
+<div class="row">
+  <button id="demoBtn" class="sec">DEMO: OFF — tap for demo</button>
+  <button id="refresh" class="sec">Refresh</button>
+</div>
+<div class="card"><div id="market">Loading market status…</div><div class="mut" id="fetched"></div></div>
+
+<div class="card"><h2>Symbol</h2>
+<div class="row"><input id="sym" value="TSLA" placeholder="Ticker, e.g. TSLA" autocapitalize="characters"><button id="go">Load</button></div>
+<div id="watch" style="margin-top:8px"></div></div>
+
+<div class="card"><h2>Live quote + 5m chart</h2>
+<div class="big" id="price">—</div><div id="chg" class="mut"></div><div id="qmeta" class="mut"></div>
+<canvas id="chart"></canvas>
+<div id="orbline" class="mut" style="margin-top:6px"></div><div id="qerr"></div></div>
+
+<div class="card"><h2>Entry timer — opening-range breakout</h2><div id="entry">Loading…</div></div>
+
+<div class="card"><h2>Scanner</h2>
+<div class="row"><button id="scanOrb">Scan ORB now</button><button id="scanDaily" class="sec">Pre-market daily scan</button></div>
+<div class="note">ORB: first completed 5m bar closing above the 15-min opening-range high. Daily: 20-day closing-high breakout, bull flag, reclaim MA20, oversold RSI&lt;30, oversold bounce. A hit “matched a rule” — never “a buy”.</div>
+<div id="scan" style="margin-top:8px"><p class="mut">Run a scan to see hits. When the market is closed, the ORB scan says so plainly — use the daily scan.</p></div><div id="scanerr"></div></div>
+
+<div class="card"><h2>Exit plan</h2>
+<label>Entry $</label><input id="e_entry" type="number" step="0.01" placeholder="364.18">
+<label>Opening-range high $</label><input id="e_orh" type="number" step="0.01" placeholder="362.18">
+<label>Opening-range low $</label><input id="e_orl" type="number" step="0.01" placeholder="354.47">
+<div class="row" style="margin-top:8px"><select id="e_stop"><option value="or-mid">Stop: opening-range midpoint (default)</option><option value="or-low">Stop: opening-range low</option></select><select id="e_target"><option value="2R">Target: 2R</option><option value="1R">Target: 1R</option><option value="1.5R">Target: 1.5R</option></select></div>
+<div class="row" style="margin-top:8px"><button id="planBtn">Make exit plan</button></div>
+<div id="plan" style="margin-top:8px"></div><div id="planerr"></div></div>
+
+<div class="card"><h2>Budget sizer + risk check</h2>
+<label>Account size $</label><input id="acct" type="number" value="5000">
+<label>Max loss per trade $</label><input id="maxloss" type="number" value="50">
+<div class="row" style="margin-top:8px"><button id="sizeBtn">Size it</button><button id="riskBtn" class="sec">Risk check (PASS / BLOCK)</button></div>
+<div id="size" style="margin-top:8px"></div><div id="sizeerr"></div>
+<div id="risk" style="margin-top:8px"></div><div id="riskerr"></div>
+<div class="note">Shares = floor(max loss ÷ risk per share), then capped by position cap, max order and cash. Risk checks: max loss, daily loss limit, trades/day, reward:risk, entry window (09:45–15:30 ET), position size, cash.</div></div>
+
+<div class="card"><h2>Time Machine — honest odds</h2>
+<div class="row"><button id="tmBtn">Replay the rest of the session</button></div>
+<div id="tm" style="margin-top:8px"><p class="mut">Needs an exit plan first. Replays the rest of the session 2,000 times from the stock's own recent 5m bars, plus the same setup's real historical outcomes. Odds, never a promise.</p></div><div id="tmerr"></div></div>
+
+<div class="card"><h2>Alerts</h2><div id="alerts">Loading…</div>
+<div class="row" style="margin-top:8px"><input id="a_sym" placeholder="TSLA"><select id="a_kind"><option value="stop">Stop hit</option><option value="target">Target hit</option><option value="flat">Flat by close</option></select><input id="a_price" type="number" step="0.01" placeholder="Price"><button id="alertBtn">Add alert</button></div>
+<div class="note">Flat by close: 15:55 ET, win or lose — no overnight hold.</div></div>
+
+<div class="card"><h2>News — watched tickers</h2><div id="news">Loading…</div></div>
+
+<footer>Method: day-trader-skill (MIT, Jakeschincariol/day-trader-skill) — scanner, news, entry, exit, Time Machine, budget, risk, alerts. Data: free Yahoo Finance (unofficial, can lag — check anything that matters against your broker). Most people who day trade lose money. A setup is not a prediction, a stop is a plan not a guarantee, and the Time Machine is a simulation, not a promise. Paper trading only — this app cannot place an order.</footer>
+</div>
+<script src="/static/app.js"></script>
+</body></html>
